@@ -1,0 +1,111 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "shop": {
+      ".read": true,
+      ".write": false
+    },
+    "products": {
+      ".read": true,
+      ".write": false
+    },
+    "offers": {
+      ".read": true,
+      ".write": false
+    },
+
+    "shopCards": {
+      ".read": true,
+      ".write": false
+    },
+    "productCards": {
+      ".read": true,
+      ".write": false
+    },
+    "productLive": {
+      ".read": true,
+      ".write": false
+    },
+    "offerCards": {
+      ".read": true,
+      ".write": false
+    },
+    "homeFeeds": {
+      ".read": true,
+      ".write": false
+    },
+    "geoShops": {
+      ".read": true,
+      ".write": false
+    },
+    "geoProducts": {
+      ".read": true,
+      ".write": false
+    },
+    "shopProducts": {
+      ".read": true,
+      ".write": false
+    },
+    "shopOffers": {
+      ".read": true,
+      ".write": false
+    },
+    "categoryProducts": {
+      ".read": true,
+      ".write": false
+    },
+    "trending": {
+      ".read": true,
+      ".write": false
+    },
+    "searchPrefixes": {
+      ".read": true,
+      ".write": false
+    },
+    "userRecommendations": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "userFavorites": {
+      "products": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$productId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['shopId', 'addedAt']) || !newData.exists()"
+          }
+        }
+      },
+      "shops": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$shopId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChild('addedAt') || !newData.exists()"
+          }
+        }
+      }
+    },
+    "userRecentViews": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$productId": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['shopId', 'viewedAt']) || !newData.exists()"
+        }
+      }
+    },
+    "userNotifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$notificationId": {
+          ".write": "auth != null && auth.uid === $uid && newData.child('isRead').val() === true"
+        }
+      }
+    }
+  }
+}
